@@ -1,0 +1,368 @@
+/* Calendar Container */
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-content-wrapper {
+    display: flex;
+    gap: 60px;
+    width: 100%;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.months-column {
+    flex: 1;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Ensure it doesn't get too small before stacking */
+    min-width: 0;
+}
+
+.stats-column {
+    flex-shrink: 0;
+    width: 300px;
+    /* Fixed width for stability */
+    position: sticky;
+    top: 40px;
+    height: fit-content;
+}
+
+@media (max-width: 1250px) {
+
+    /* Stack earlier to prevent squeezing */
+    .main-content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .months-column {
+        width: 100%;
+    }
+
+    .stats-column {
+        width: 100%;
+        max-width: 800px;
+        position: static;
+        display: flex;
+        flex-direction: column-reverse;
+        /* Put stats at bottom/top on mobile? Keep standard order usually. */
+        /* Let's keep standard order: Calendar then Sidebar at bottom on mobile */
+        gap: 20px;
+    }
+
+    /* If we want the sidebar ON TOP on mobile? No, usually scrolling to calendar is better. 
+       Use default order. */
+
+    .stats-sidebar {
+        width: 100%;
+    }
+}
+
+.calendar-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.calendar-header h1 {
+    font-size: 2.5rem;
+    /* Removed hardcoded gradient to respect theme colors, or make it theme-var based if needed. 
+       For "Did I earn the sunset?", a solid color often looks cleaner or we can use a variable. */
+    color: var(--header-text);
+    margin-bottom: 10px;
+}
+
+.calendar-header p {
+    color: var(--secondary-text);
+}
+
+/* Month Component */
+.month-container {
+    width: 100%;
+    margin-bottom: 40px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.month-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--header-text);
+    text-transform: capitalize;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--gap-size);
+}
+
+.weekday-header {
+    text-align: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+    margin-bottom: 10px;
+}
+
+/* Day Component */
+.day-cell {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    /* Changed from fixed transparency */
+    transition: all 0.2s ease;
+    background-color: var(--card-bg);
+    /* Changed from fixed #1e293b to match card/theme */
+    /* default empty state */
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    /* Prepare for border */
+}
+
+.day-cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    color: var(--header-text);
+    border-color: var(--border-color);
+}
+
+.day-cell.empty {
+    background-color: transparent;
+    pointer-events: none;
+}
+
+/* Specific Check colors */
+/* Specific Check colors */
+.day-cell.check-0 {
+    background-color: var(--color-0);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+}
+
+.day-cell.check-1 {
+    background-color: var(--color-1);
+    color: #fff;
+    /* Light red might need white text */
+    box-shadow: 0 0 10px rgba(255, 133, 133, 0.3);
+}
+
+.day-cell.check-2 {
+    background-color: var(--color-2);
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 166, 0, 0.3);
+}
+
+.day-cell.check-3 {
+    background-color: var(--color-3);
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 235, 59, 0.3);
+}
+
+.day-cell.check-4 {
+    background-color: var(--color-4);
+    color: #000;
+    box-shadow: 0 0 10px rgba(153, 204, 0, 0.3);
+}
+
+.day-cell.check-5 {
+    background-color: var(--color-5);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 100, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+    background: var(--modal-bg);
+    padding: 32px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: scaleUp 0.2s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    font-size: 1.5rem;
+    color: #94a3b8;
+    padding: 5px;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.task-item input[type="checkbox"] {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #475569;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: all 0.2s;
+}
+
+.task-item input[type="checkbox"]::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em white;
+    transform-origin: center;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.task-item input[type="checkbox"]:checked {
+    background-color: var(--color-4);
+    border-color: var(--color-4);
+}
+
+.task-item input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+.task-label {
+    font-size: 1rem;
+    user-select: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Return to Present Button */
+.return-to-present-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(30, 41, 59, 0.8);
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+    animation: slideUp 0.3s ease-out;
+    white-space: nowrap;
+}
+
+.return-to-present-btn:hover {
+    background: rgba(30, 41, 59, 1);
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+}
+
+.return-to-present-btn:active {
+    transform: translateX(-50%) translateY(0);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}

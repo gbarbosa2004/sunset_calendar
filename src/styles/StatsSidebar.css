@@ -1,0 +1,87 @@
+.stats-sidebar {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    color: var(--text-color);
+    width: 100%;
+    height: fit-content;
+}
+
+.stats-title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--header-text);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.stats-section {
+    margin-bottom: 24px;
+}
+
+.stats-subtitle {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+    margin-bottom: 12px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: var(--header-text);
+}
+
+.stat-label-with-dot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Reusing check colors from Calendar.css if global, otherwise we redefine or ensure they are global */
+/* Assuming scope issues, let's redefine or trust globals. 
+   Calendar.css has class based styling. Let's make sure we use the same vars eventually or copy the logic. 
+   Since Calendar.css defined classes like .day-cell.check-X, we can't just use .check-X globally without extraction.
+   For now, I'll map the vars directly.
+*/
+
+.check-0 {
+    background-color: var(--color-0);
+}
+
+.check-1 {
+    background-color: var(--color-1);
+}
+
+.check-2 {
+    background-color: var(--color-2);
+}
+
+.check-3 {
+    background-color: var(--color-3);
+}
+
+.check-4 {
+    background-color: var(--color-4);
+}
+
+.check-5 {
+    background-color: var(--color-5);
+}

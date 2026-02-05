@@ -1,0 +1,40 @@
+.theme-switcher {
+    width: 100%;
+    background: var(--card-bg);
+    padding: 16px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    backdrop-filter: blur(10px);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-switcher label {
+    margin-right: 8px;
+    color: var(--secondary-text);
+}
+
+.theme-switcher select {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px;
+    outline: none;
+}
+
+.theme-switcher select option {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+@media (max-width: 600px) {
+    .theme-switcher {
+        position: static;
+        margin-bottom: 20px;
+    }
+}
